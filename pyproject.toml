@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "fastcore>=2.1.16",
+    "fastcore>=2.2.41",
     "aidialog>=0.0.22",
     "python-fastllm>=0.0.41",
     "safepyrun>=0.2.3",
@@ -30,15 +30,9 @@ dependencies = [
 Repository = "https://github.com/vedicreader/urai"
 Documentation = "https://vedicreader.github.io/urai/"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 urai = "urai._modidx:d"
-
-[tool.nbdev]
-# the distribution is `uraiyadal`, the import package `urai`; nbdev takes lib_name from the
-# distribution, so strip_libs names the `urai` doc index the README links come from
-lib_path = "urai"
-strip_libs = "urai"
-
 [tool.hatch.build.targets.wheel]
 packages = ["urai"]
 
@@ -48,9 +42,20 @@ include = ["/urai", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "urai/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+lib-path = "urai"
+strip-libs = "urai"
+math = "dollars"
+title = "uraiyadal"
+site-url = "https://vedicreader.github.io/urai"
+description = "the chat conventions every backend shares"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = [
-    "nbdev>=3.1.0",
+    "fastship>=0.1.56",
     "notebook>=7.6.0",
     "ipykernel>=7.3.0",
     "pytest>=8.0.0",
